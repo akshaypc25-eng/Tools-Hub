@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF – Free Online | QuickTools</title>
+<meta name="description" content="Merge PDF: Combine several PDFs into one. Free, fast and private. Works on any phone.">
+<meta name="theme-color" content="#2B2FBF">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<!-- PASTE YOUR MONETAG CODE HERE -->
+<style>body{font-family:Figtree,system-ui,sans-serif}.display{font-family:'Bricolage Grotesque',system-ui,sans-serif}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}</style>
+</head>
+<body class="bg-[#F3F4FA] text-[#14142B]">
+<header class="bg-[#2B2FBF] text-white"><div class="max-w-xl mx-auto px-5 py-4 flex items-center justify-between">
+<a href="index.html" class="display font-extrabold text-xl">QuickTools</a>
+<button id="share" class="text-sm font-semibold rounded-full bg-white/15 px-4 py-2">Share</button></div></header>
+<main class="max-w-xl mx-auto px-5 py-6">
+<a href="index.html" class="text-sm text-[#2B2FBF] font-semibold">← All tools</a><h1 class="display text-3xl font-extrabold mt-2">Merge PDF</h1><p class="mt-1 text-[#14142B]/70">Combine several PDFs into one.</p><div class="mt-5 rounded-2xl bg-white p-5 shadow-sm"><label class="block text-sm font-medium mb-3">Choose PDF files (in order)<input id="files" type="file" accept="application/pdf" multiple class="mt-1 w-full rounded-xl border border-[#14142B]/20 bg-white px-4 py-3 text-base"></label><button id="go" type="button" class="w-full rounded-xl bg-[#2B2FBF] text-white font-semibold py-3.5 mb-1">Merge PDFs</button><p class="mt-3 text-xs text-[#14142B]/60">Your files stay on your phone. Nothing is uploaded.</p></div><div id="out" class="mt-4 rounded-2xl bg-white p-5 shadow-sm" aria-live="polite"></div><section class="mt-8"><h2 class="display font-bold text-lg">How it works</h2><p class="mt-2 text-[#14142B]/80 leading-relaxed">Choose two or more PDFs and they are joined in the order you selected into one file. Password-protected PDFs can't be merged. Everything runs on your phone.</p></section></main><footer class="max-w-xl mx-auto px-5 pb-12 mt-8"><h2 class="display font-bold text-lg mb-3">More pdf & image tools</h2><div class="grid gap-2"><a href="image-compressor.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">🗜️ Image Compressor</a><a href="image-to-pdf.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">🖼️ Image to PDF</a></div><a href="index.html" class="mt-4 block text-center rounded-xl border border-[#2B2FBF] text-[#2B2FBF] font-semibold py-3">See all tools</a><p class="mt-8 text-xs text-[#14142B]/50">© QuickTools · <a class="underline" href="privacy.html">Privacy</a>. Results are for general information only.</p></footer><script>
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id)?.value)||0;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=(l,x,big)=>`<div class="flex justify-between gap-4 py-2 border-b border-[#14142B]/10 ${big?'text-xl font-extrabold':''}"><span class="${big?'':'text-[#14142B]/70'}">${l}</span><span class="text-right">${x}</span></div>`;
+const box=t=>{window._t=t;return '<textarea readonly rows="8" class="w-full rounded-xl border border-[#14142B]/20 bg-[#F3F4FA] p-3 text-sm font-mono">'+esc(t)+'</textarea><button onclick="navigator.clipboard.writeText(window._t).then(()=>this.textContent=\'Copied ✓\')" class="mt-2 rounded-xl bg-[#2B2FBF] text-white font-semibold px-5 py-2.5">Copy</button>'};
+const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$('share').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);alert('Link copied')}}catch(e){}};
+$('go').onclick=async()=>{const fs=[...$('files').files];if(fs.length<2){$('out').textContent='Choose at least two PDF files.';return}$('out').textContent='Merging…';try{const o=await PDFLib.PDFDocument.create();for(const f of fs){const s=await PDFLib.PDFDocument.load(await f.arrayBuffer()),p=await o.copyPages(s,s.getPageIndices());p.forEach(x=>o.addPage(x))}save(new Blob([await o.save()],{type:'application/pdf'}),'merged.pdf');$('out').textContent='Done. Your merged PDF is downloading.'}catch(e){$('out').textContent="Couldn't merge. A file may be password-protected or damaged."}};
+if(typeof calc==='function'){window.go=()=>{$('out').innerHTML=calc()};document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',go));go()}
+</script></body></html>

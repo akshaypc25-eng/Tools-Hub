@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI Calculator – Free Online | QuickTools</title>
+<meta name="description" content="EMI Calculator: Work out your monthly loan EMI. Free, fast and private. Works on any phone.">
+<meta name="theme-color" content="#2B2FBF">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- PASTE YOUR MONETAG CODE HERE -->
+<style>body{font-family:Figtree,system-ui,sans-serif}.display{font-family:'Bricolage Grotesque',system-ui,sans-serif}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}</style>
+</head>
+<body class="bg-[#F3F4FA] text-[#14142B]">
+<header class="bg-[#2B2FBF] text-white"><div class="max-w-xl mx-auto px-5 py-4 flex items-center justify-between">
+<a href="index.html" class="display font-extrabold text-xl">QuickTools</a>
+<button id="share" class="text-sm font-semibold rounded-full bg-white/15 px-4 py-2">Share</button></div></header>
+<main class="max-w-xl mx-auto px-5 py-6">
+<a href="index.html" class="text-sm text-[#2B2FBF] font-semibold">← All tools</a><h1 class="display text-3xl font-extrabold mt-2">EMI Calculator</h1><p class="mt-1 text-[#14142B]/70">Work out your monthly loan EMI.</p><div class="mt-5 rounded-2xl bg-white p-5 shadow-sm"><label class="block text-sm font-medium mb-3">Loan amount (₹)<input id="p" type="number" inputmode="decimal" step="any" value="1000000" class="mt-1 w-full rounded-xl border border-[#14142B]/20 bg-white px-4 py-3 text-base"></label><label class="block text-sm font-medium mb-3">Interest rate (% per year)<input id="r" type="number" inputmode="decimal" step="any" value="9" class="mt-1 w-full rounded-xl border border-[#14142B]/20 bg-white px-4 py-3 text-base"></label><label class="block text-sm font-medium mb-3">Loan period (years)<input id="y" type="number" inputmode="decimal" step="any" value="5" class="mt-1 w-full rounded-xl border border-[#14142B]/20 bg-white px-4 py-3 text-base"></label></div><div id="out" class="mt-4 rounded-2xl bg-white p-5 shadow-sm" aria-live="polite"></div><section class="mt-8"><h2 class="display font-bold text-lg">How it works</h2><p class="mt-2 text-[#14142B]/80 leading-relaxed">EMI is the fixed amount you pay a lender each month. It equals P × r × (1+r)^n ÷ ((1+r)^n − 1), where r is the monthly rate and n the number of months. A longer loan lowers the EMI but raises total interest.</p></section></main><footer class="max-w-xl mx-auto px-5 pb-12 mt-8"><h2 class="display font-bold text-lg mb-3">More calculators</h2><div class="grid gap-2"><a href="sip-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">📈 SIP Calculator</a><a href="gst-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">🧾 GST Calculator</a><a href="age-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">🎂 Age Calculator</a><a href="percentage-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">％ Percentage Calculator</a><a href="bmi-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">⚖️ BMI Calculator</a><a href="discount-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">🏷️ Discount Calculator</a><a href="compound-interest-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">💰 Compound Interest Calculator</a><a href="date-difference-calculator.html" class="rounded-xl bg-white border border-[#14142B]/10 px-4 py-3 font-semibold">📅 Date Difference Calculator</a></div><a href="index.html" class="mt-4 block text-center rounded-xl border border-[#2B2FBF] text-[#2B2FBF] font-semibold py-3">See all tools</a><p class="mt-8 text-xs text-[#14142B]/50">© QuickTools · <a class="underline" href="privacy.html">Privacy</a>. Results are for general information only.</p></footer><script>
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id)?.value)||0;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=(l,x,big)=>`<div class="flex justify-between gap-4 py-2 border-b border-[#14142B]/10 ${big?'text-xl font-extrabold':''}"><span class="${big?'':'text-[#14142B]/70'}">${l}</span><span class="text-right">${x}</span></div>`;
+const box=t=>{window._t=t;return '<textarea readonly rows="8" class="w-full rounded-xl border border-[#14142B]/20 bg-[#F3F4FA] p-3 text-sm font-mono">'+esc(t)+'</textarea><button onclick="navigator.clipboard.writeText(window._t).then(()=>this.textContent=\'Copied ✓\')" class="mt-2 rounded-xl bg-[#2B2FBF] text-white font-semibold px-5 py-2.5">Copy</button>'};
+const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$('share').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);alert('Link copied')}}catch(e){}};
+function calc(){const P=v('p'),r=v('r')/12/100,n=v('y')*12;if(!P||!n)return '<p>Enter the loan amount and years.</p>';const e=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n,t=e*n;return row('Monthly EMI',inr(e),1)+row('Principal',inr(P))+row('Total interest',inr(t-P))+row('Total payment',inr(t))}
+if(typeof calc==='function'){window.go=()=>{$('out').innerHTML=calc()};document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',go));go()}
+</script></body></html>
